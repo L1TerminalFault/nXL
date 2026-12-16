@@ -97,16 +97,16 @@ export default function HomeDashboard() {
     validData?.forEach(({ transaction }) => {
       let amountStr = transaction.amount;
       if (amountStr.includes(" ")) amountStr = amountStr.split(" ")[1];
-      const amount = parseFloat(amountStr.replace(/[^0-9.-]+/g, ""));
+      const amount = parseFloat(amountStr.replace(/[^0-9.-]+/g, "")) || 0;
 
       const direction = transaction.direction ?? (ACC_OWNER.toLowerCase().includes(transaction.recieverAcc.toLowerCase()) ? "FROM" : "TO");
       const isCredited = direction === "FROM";
 
       if (isCredited) {
-        income += amount;
+        income += amount || 0;
         incomeCount++;
       } else {
-        expense += amount;
+        expense += amount || 0;
         expenseCount++;
       }
     });
